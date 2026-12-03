@@ -69,11 +69,14 @@ it('les quotas passent sur deux colonnes au-delà de 4 catégories, sans texte d
     }
 });
 
-it('en portrait très étroit, la pièce descend à 150 px au plus bas et les quotas tiennent sur une colonne', () => {
+it('en portrait étroit, la pièce passe d’abord et le panneau garde sa place ; en très étroit, les quotas tiennent sur une colonne', () => {
+    const portrait = mediaRules(/max-width:\s*600px\) and \(orientation:\s*portrait\)$/);
+    const rows = portrait.find(rule => rule.selectorText === '.play' && rule.style.getPropertyValue('grid-template-rows'))
+        ?.style.getPropertyValue('grid-template-rows') ?? '';
+    // La pièce prend la hauteur de l'hexagone à pleine largeur (52 % de l'écran au moins) ; le panneau garde 96 px au moins.
+    expect(rows).toContain('var(--room-h)');
+    expect(rows).toContain('96px');
     const narrow = mediaRules(/max-width:\s*355px\).*portrait/);
-    const play = narrow.find(rule => rule.selectorText === '.play');
-    // 150 px : la plus petite zone de jeu vérifiée par `tests/unit/web/layout.test.ts` (320 × 150).
-    expect(play?.style.getPropertyValue('grid-template-rows')).toContain('minmax(min(150px, 33dvh), 100vw)');
     const list = narrow.find(rule => rule.selectorText === '.quota-list[data-columns="2"]');
     expect(list?.style.getPropertyValue('flex-direction')).toBe('column');
     for (const rule of narrow) {
@@ -117,7 +120,8 @@ it('à partir de 1024 px de large, le panneau latéral grandit : texte d’au mo
     const gap = px(rule('.buffer')?.style.getPropertyValue('gap') ?? '0');
     for (const slots of [3, 4, 5, 6]) {
         const columns = (rule(`.play[data-slots="${slots}"]`) ?? rule('.play'))?.style.getPropertyValue('grid-template-columns') ?? '';
-        const tray = Number.parseFloat(/(\d+)px\s*$/.exec(columns)?.[1] ?? '0');
+        // La colonne du panneau : sa largeur fixe, ou le minimum de `minmax(<px>, 1fr)`.
+        const tray = Number.parseFloat(/(\d+)px(?:,\s*1fr\))?\s*$/.exec(columns)?.[1] ?? '0');
         expect(tray - 2 * padding - (slots - 1) * gap, `${slots} cases`).toBeGreaterThanOrEqual(slots * 64);
     }
     // Tout texte du panneau à 15 px au moins.

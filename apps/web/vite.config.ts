@@ -17,7 +17,11 @@ export default defineConfig({
         // La distribution légère conserve le rendu, les entrées et les atlas utilisés par la scène.
         alias: { phaser: fileURLToPath(new URL('./dist/phaser-arcade-physics.min.js', import.meta.resolve('phaser/package.json'))) }
     },
-    build: { outDir: '../../dist', emptyOutDir: true, chunkSizeWarningLimit: 1600 },
+    build: {
+        outDir: '../../dist', emptyOutDir: true, chunkSizeWarningLimit: 1600,
+        // Deux pages : le jeu, et l'éditeur des niveaux générés (son « Jouer » ouvre le jeu sur le niveau retouché).
+        rolldownOptions: { input: { index: fileURLToPath(new URL('./index.html', import.meta.url)), editeur: fileURLToPath(new URL('./editeur.html', import.meta.url)) } }
+    },
     plugins: [{
         name: 'crs-atlas-hitboxes',
         enforce: 'pre',

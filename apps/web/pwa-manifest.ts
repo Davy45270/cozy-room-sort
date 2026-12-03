@@ -6,7 +6,7 @@ export const manifest: Partial<ManifestOptions> = {
     short_name: 'Cozy Room',
     description: 'Range une pièce en désordre, objet par objet, dans les bons cartons.',
     lang: 'fr',
-    display: 'standalone',
+    display: 'fullscreen', display_override: ['fullscreen', 'standalone'],
     orientation: 'any',
     theme_color: TOKENS.light.bg,
     background_color: TOKENS.light.bg,

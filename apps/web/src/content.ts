@@ -10,7 +10,11 @@ export const ROOM_ORDER = [...new Set([...LEVELS.map(level => level.theme), ...O
 
 export function levelById(id: string): Level | undefined { return LEVELS.find(l => l.id === id); }
 export function levelNumber(level: Level): number { return LEVELS.indexOf(level) + 1; }
-export function nextLevel(level: Level): Level | undefined { return LEVELS[LEVELS.indexOf(level) + 1]; }
+export function nextLevel(level: Level): Level | undefined {
+    const index = LEVELS.indexOf(level);
+    // Un niveau venu de l'éditeur n'est pas dans la campagne : il n'a pas de suivant.
+    return index < 0 ? undefined : LEVELS[index + 1];
+}
 
 export function themeOf(level: Level): Theme {
     const theme = THEMES[level.theme];

@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.2",
+  "rulesVersion": "2",
+  "id": "clingo-3-1",
+  "name": "Le casse-tête du salon ✦ un",
+  "theme": "salon",
+  "difficulty": "medium",
+  "seed": 300034,
+  "rules": {
+    "bufferCapacity": 4,
+    "activeBoxCount": 1,
+    "allowUndo": true,
+    "allowHints": true,
+    "timeLimitSeconds": null
+  },
+  "categories": [
+    {
+      "id": "coussins",
+      "label": "Coussins et plaids"
+    },
+    {
+      "id": "lumieres",
+      "label": "Lumières"
+    },
+    {
+      "id": "cadres",
+      "label": "Cadres"
+    },
+    {
+      "id": "plantes",
+      "label": "Plantes et fleurs"
+    },
+    {
+      "id": "livres",
+      "label": "Livres"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "carton-1",
+      "category": "cadres",
+      "capacity": 3
+    },
+    {
+      "id": "carton-2",
+      "category": "coussins",
+      "capacity": 3
+    },
+    {
+      "id": "carton-3",
+      "category": "lumieres",
+      "capacity": 2
+    },
+    {
+      "id": "carton-4",
+      "category": "cadres",
+      "capacity": 4
+    },
+    {
+      "id": "carton-5",
+      "category": "coussins",
+      "capacity": 3
+    },
+    {
+      "id": "carton-6",
+      "category": "plantes",
+      "capacity": 2
+    },
+    {
+      "id": "carton-7",
+      "category": "livres",
+      "capacity": 3
+    }
+  ],
+  "objects": [
+    {
+      "id": "objet-2",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [],
+      "position": {
+        "x": 0.795,
+        "y": 0.925
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-13",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [
+        "objet-2"
+      ],
+      "position": {
+        "x": 0.766,
+        "y": 0.827
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-7",
+      "category": "cadres",
+      "asset": "cadre-tulipe",
+      "blockedBy": [],
+      "position": {
+        "x": 0.485,
+        "y": 0.244
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-9",
+      "category": "coussins",
+      "asset": "coussins-duo",
+      "blockedBy": [
+        "objet-7"
+      ],
+      "position": {
+        "x": 0.495,
+        "y": 0.196
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-12",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [
+        "objet-7",
+        "objet-9"
+      ],
+      "position": {
+        "x": 0.505,
+        "y": 0.154
+      },
+      "layer": 2,
+      "hidden": true
+    },
+    {
+      "id": "objet-14",
+      "category": "plantes",
+      "asset": "hortensias",
+      "blockedBy": [
+        "objet-7",
+        "objet-9",
+        "objet-12"
+      ],
+      "position": {
+        "x": 0.515,
+        "y": 0.131
+      },
+      "layer": 1,
+      "hidden": true
+    },
+    {
+      "id": "objet-1",
+      "category": "livres",
+      "asset": "livres-pile",
+      "blockedBy": [],
+      "position": {
+        "x": 0.485,
+        "y": 0.864
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-3",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [
+        "objet-1"
+      ],
+      "position": {
+        "x": 0.496,
+        "y": 0.858
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-11",
+      "category": "livres",
+      "asset": "livres-plante",
+      "blockedBy": [
+        "objet-1",
+        "objet-3"
+      ],
+      "position": {
+        "x": 0.505,
+        "y": 0.811
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-19",
+      "category": "cadres",
+      "asset": "cadre-tulipe",
+      "blockedBy": [
+        "objet-1",
+        "objet-3",
+        "objet-11"
+      ],
+      "position": {
+        "x": 0.515,
+        "y": 0.783
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-10",
+      "category": "cadres",
+      "asset": "cadre-tulipe",
+      "blockedBy": [],
+      "position": {
+        "x": 0.205,
+        "y": 0.869
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-16",
+      "category": "cadres",
+      "asset": "cadre-chat",
+      "blockedBy": [
+        "objet-10"
+      ],
+      "position": {
+        "x": 0.236,
+        "y": 0.756
+      },
+      "layer": 1,
+      "hidden": true
+    },
+    {
+      "id": "objet-4",
+      "category": "cadres",
+      "asset": "cadre-tulipe",
+      "blockedBy": [],
+      "position": {
+        "x": 0.235,
+        "y": 0.415
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-5",
+      "category": "coussins",
+      "asset": "coussin-patte",
+      "blockedBy": [
+        "objet-4"
+      ],
+      "position": {
+        "x": 0.225,
+        "y": 0.358
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-8",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [
+        "objet-4",
+        "objet-5"
+      ],
+      "position": {
+        "x": 0.215,
+        "y": 0.325
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-15",
+      "category": "plantes",
+      "asset": "monstera-panier",
+      "blockedBy": [
+        "objet-4",
+        "objet-5",
+        "objet-8"
+      ],
+      "position": {
+        "x": 0.205,
+        "y": 0.301
+      },
+      "layer": 1,
+      "hidden": true
+    },
+    {
+      "id": "objet-6",
+      "category": "livres",
+      "asset": "livres-plante",
+      "blockedBy": [],
+      "position": {
+        "x": 0.795,
+        "y": 0.357
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-17",
+      "category": "coussins",
+      "asset": "coussins-duo",
+      "blockedBy": [
+        "objet-6"
+      ],
+      "position": {
+        "x": 0.785,
+        "y": 0.319
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-18",
+      "category": "cadres",
+      "asset": "cadre-tulipe",
+      "blockedBy": [
+        "objet-6",
+        "objet-17"
+      ],
+      "position": {
+        "x": 0.775,
+        "y": 0.292
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-20",
+      "category": "cadres",
+      "asset": "cadre-chat",
+      "blockedBy": [
+        "objet-6",
+        "objet-17",
+        "objet-18"
+      ],
+      "position": {
+        "x": 0.766,
+        "y": 0.254
+      },
+      "layer": 1,
+      "hidden": true
+    }
+  ],
+  "scoring": {
+    "threeStarsMaxBuffered": 3,
+    "twoStarsMaxBuffered": 5
+  },
+  "meta": {
+    "solution": [
+      "objet-10",
+      "objet-16",
+      "objet-7",
+      "objet-2",
+      "objet-9",
+      "objet-6",
+      "objet-1",
+      "objet-17",
+      "objet-3",
+      "objet-11",
+      "objet-13",
+      "objet-4",
+      "objet-18",
+      "objet-20",
+      "objet-19",
+      "objet-12",
+      "objet-5",
+      "objet-8",
+      "objet-15",
+      "objet-14"
+    ],
+    "engineVersion": "0.1.0",
+    "clingo": {
+      "version": "5.8.3",
+      "palier": 3,
+      "graine": 300034,
+      "optimum": 3,
+      "ensemblesOptimaux": 1,
+      "enumerationComplete": true,
+      "gares": [
+        "objet-1",
+        "objet-6",
+        "objet-11"
+      ],
+      "trace": [
+        "objet-10",
+        "objet-16",
+        "objet-7",
+        "objet-2",
+        "objet-9",
+        "objet-6",
+        "objet-1",
+        "objet-17",
+        "objet-3",
+        "objet-11",
+        "objet-13",
+        "objet-4",
+        "objet-18",
+        "objet-20",
+        "objet-19",
+        "objet-12",
+        "objet-5",
+        "objet-8",
+        "objet-15",
+        "objet-14"
+      ]
+    }
+  }
+}

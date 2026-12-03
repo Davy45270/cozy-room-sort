@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.2",
+  "rulesVersion": "2",
+  "id": "clingo-1-3",
+  "name": "Premier rangement ✦ trois",
+  "theme": "salon",
+  "difficulty": "easy",
+  "seed": 100008,
+  "rules": {
+    "bufferCapacity": 5,
+    "activeBoxCount": 1,
+    "allowUndo": true,
+    "allowHints": true,
+    "timeLimitSeconds": null
+  },
+  "categories": [
+    {
+      "id": "lumieres",
+      "label": "Lumières"
+    },
+    {
+      "id": "coussins",
+      "label": "Coussins et plaids"
+    },
+    {
+      "id": "plantes",
+      "label": "Plantes et fleurs"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "carton-1",
+      "category": "coussins",
+      "capacity": 4
+    },
+    {
+      "id": "carton-2",
+      "category": "plantes",
+      "capacity": 2
+    },
+    {
+      "id": "carton-3",
+      "category": "coussins",
+      "capacity": 3
+    },
+    {
+      "id": "carton-4",
+      "category": "lumieres",
+      "capacity": 3
+    }
+  ],
+  "objects": [
+    {
+      "id": "objet-1",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [],
+      "position": {
+        "x": 0.516,
+        "y": 0.896
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-2",
+      "category": "coussins",
+      "asset": "plaid-bleu",
+      "blockedBy": [
+        "objet-1"
+      ],
+      "position": {
+        "x": 0.5,
+        "y": 0.826
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-11",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [
+        "objet-1",
+        "objet-2"
+      ],
+      "position": {
+        "x": 0.485,
+        "y": 0.783
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-6",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [],
+      "position": {
+        "x": 0.235,
+        "y": 0.397
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-7",
+      "category": "plantes",
+      "asset": "monstera-panier",
+      "blockedBy": [
+        "objet-6"
+      ],
+      "position": {
+        "x": 0.22,
+        "y": 0.357
+      },
+      "layer": 2,
+      "hidden": true
+    },
+    {
+      "id": "objet-10",
+      "category": "coussins",
+      "asset": "plaid-bleu",
+      "blockedBy": [
+        "objet-6",
+        "objet-7"
+      ],
+      "position": {
+        "x": 0.205,
+        "y": 0.289
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-5",
+      "category": "coussins",
+      "asset": "coussins-duo",
+      "blockedBy": [],
+      "position": {
+        "x": 0.765,
+        "y": 0.354
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-9",
+      "category": "lumieres",
+      "asset": "lampe-chevet",
+      "blockedBy": [
+        "objet-5"
+      ],
+      "position": {
+        "x": 0.796,
+        "y": 0.254
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-3",
+      "category": "coussins",
+      "asset": "plaid-bleu",
+      "blockedBy": [],
+      "position": {
+        "x": 0.515,
+        "y": 0.23
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-4",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [
+        "objet-3"
+      ],
+      "position": {
+        "x": 0.505,
+        "y": 0.189
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-8",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [
+        "objet-3",
+        "objet-4"
+      ],
+      "position": {
+        "x": 0.495,
+        "y": 0.152
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-12",
+      "category": "plantes",
+      "asset": "bouquet-blanc",
+      "blockedBy": [
+        "objet-3",
+        "objet-4",
+        "objet-8"
+      ],
+      "position": {
+        "x": 0.485,
+        "y": 0.131
+      },
+      "layer": 1
+    }
+  ],
+  "scoring": {
+    "threeStarsMaxBuffered": 1,
+    "twoStarsMaxBuffered": 3
+  },
+  "meta": {
+    "solution": [
+      "objet-6",
+      "objet-3",
+      "objet-4",
+      "objet-1",
+      "objet-8",
+      "objet-12",
+      "objet-7",
+      "objet-5",
+      "objet-2",
+      "objet-10",
+      "objet-11",
+      "objet-9"
+    ],
+    "engineVersion": "0.1.0",
+    "clingo": {
+      "version": "5.8.3",
+      "palier": 1,
+      "graine": 100008,
+      "optimum": 1,
+      "ensemblesOptimaux": 1,
+      "enumerationComplete": true,
+      "gares": [
+        "objet-1"
+      ],
+      "trace": [
+        "objet-6",
+        "objet-3",
+        "objet-4",
+        "objet-1",
+        "objet-8",
+        "objet-12",
+        "objet-7",
+        "objet-5",
+        "objet-2",
+        "objet-10",
+        "objet-11",
+        "objet-9"
+      ]
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "1.2",
+  "rulesVersion": "2",
+  "id": "clingo-2-2",
+  "name": "Le tri serré ✦ deux",
+  "theme": "salon",
+  "difficulty": "medium",
+  "seed": 200030,
+  "rules": {
+    "bufferCapacity": 4,
+    "activeBoxCount": 1,
+    "allowUndo": true,
+    "allowHints": true,
+    "timeLimitSeconds": null
+  },
+  "categories": [
+    {
+      "id": "plantes",
+      "label": "Plantes et fleurs"
+    },
+    {
+      "id": "lumieres",
+      "label": "Lumières"
+    },
+    {
+      "id": "coussins",
+      "label": "Coussins et plaids"
+    },
+    {
+      "id": "livres",
+      "label": "Livres"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "carton-1",
+      "category": "plantes",
+      "capacity": 2
+    },
+    {
+      "id": "carton-2",
+      "category": "lumieres",
+      "capacity": 2
+    },
+    {
+      "id": "carton-3",
+      "category": "coussins",
+      "capacity": 2
+    },
+    {
+      "id": "carton-4",
+      "category": "lumieres",
+      "capacity": 3
+    },
+    {
+      "id": "carton-5",
+      "category": "plantes",
+      "capacity": 4
+    },
+    {
+      "id": "carton-6",
+      "category": "livres",
+      "capacity": 3
+    }
+  ],
+  "objects": [
+    {
+      "id": "objet-2",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [],
+      "position": {
+        "x": 0.796,
+        "y": 0.367
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-13",
+      "category": "livres",
+      "asset": "livres-trio",
+      "blockedBy": [
+        "objet-2"
+      ],
+      "position": {
+        "x": 0.765,
+        "y": 0.247
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-3",
+      "category": "plantes",
+      "asset": "hortensias",
+      "blockedBy": [],
+      "position": {
+        "x": 0.205,
+        "y": 0.869
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-9",
+      "category": "coussins",
+      "asset": "plaid-bleu",
+      "blockedBy": [
+        "objet-3"
+      ],
+      "position": {
+        "x": 0.215,
+        "y": 0.819
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-11",
+      "category": "plantes",
+      "asset": "bouquet-blanc",
+      "blockedBy": [
+        "objet-3",
+        "objet-9"
+      ],
+      "position": {
+        "x": 0.225,
+        "y": 0.794
+      },
+      "layer": 2,
+      "hidden": true
+    },
+    {
+      "id": "objet-12",
+      "category": "livres",
+      "asset": "livres-plante",
+      "blockedBy": [
+        "objet-3",
+        "objet-9",
+        "objet-11"
+      ],
+      "position": {
+        "x": 0.235,
+        "y": 0.746
+      },
+      "layer": 1,
+      "hidden": true
+    },
+    {
+      "id": "objet-4",
+      "category": "plantes",
+      "asset": "hortensias",
+      "blockedBy": [],
+      "position": {
+        "x": 0.515,
+        "y": 0.896
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-5",
+      "category": "plantes",
+      "asset": "cactus",
+      "blockedBy": [
+        "objet-4"
+      ],
+      "position": {
+        "x": 0.486,
+        "y": 0.783
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-1",
+      "category": "lumieres",
+      "asset": "lampe-chevet",
+      "blockedBy": [],
+      "position": {
+        "x": 0.796,
+        "y": 0.94
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-6",
+      "category": "plantes",
+      "asset": "tournesols",
+      "blockedBy": [
+        "objet-1"
+      ],
+      "position": {
+        "x": 0.785,
+        "y": 0.902
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-7",
+      "category": "livres",
+      "asset": "livres-trio",
+      "blockedBy": [
+        "objet-1",
+        "objet-6"
+      ],
+      "position": {
+        "x": 0.775,
+        "y": 0.858
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-16",
+      "category": "plantes",
+      "asset": "cactus",
+      "blockedBy": [
+        "objet-1",
+        "objet-6",
+        "objet-7"
+      ],
+      "position": {
+        "x": 0.766,
+        "y": 0.827
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-8",
+      "category": "lumieres",
+      "asset": "lampe-chevet",
+      "blockedBy": [],
+      "position": {
+        "x": 0.486,
+        "y": 0.244
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-10",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [
+        "objet-8"
+      ],
+      "position": {
+        "x": 0.495,
+        "y": 0.206
+      },
+      "layer": 3,
+      "hidden": true
+    },
+    {
+      "id": "objet-14",
+      "category": "lumieres",
+      "asset": "lampe-chevet",
+      "blockedBy": [
+        "objet-8",
+        "objet-10"
+      ],
+      "position": {
+        "x": 0.506,
+        "y": 0.169
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-15",
+      "category": "coussins",
+      "asset": "coussins-duo",
+      "blockedBy": [
+        "objet-8",
+        "objet-10",
+        "objet-14"
+      ],
+      "position": {
+        "x": 0.515,
+        "y": 0.12
+      },
+      "layer": 1
+    }
+  ],
+  "scoring": {
+    "threeStarsMaxBuffered": 2,
+    "twoStarsMaxBuffered": 4
+  },
+  "meta": {
+    "solution": [
+      "objet-3",
+      "objet-4",
+      "objet-8",
+      "objet-10",
+      "objet-9",
+      "objet-14",
+      "objet-15",
+      "objet-1",
+      "objet-2",
+      "objet-6",
+      "objet-7",
+      "objet-16",
+      "objet-5",
+      "objet-11",
+      "objet-13",
+      "objet-12"
+    ],
+    "engineVersion": "0.1.0",
+    "clingo": {
+      "version": "5.8.3",
+      "palier": 2,
+      "graine": 200030,
+      "optimum": 2,
+      "ensemblesOptimaux": 1,
+      "enumerationComplete": true,
+      "gares": [
+        "objet-7",
+        "objet-14"
+      ],
+      "trace": [
+        "objet-3",
+        "objet-4",
+        "objet-8",
+        "objet-10",
+        "objet-9",
+        "objet-14",
+        "objet-15",
+        "objet-1",
+        "objet-2",
+        "objet-6",
+        "objet-7",
+        "objet-16",
+        "objet-5",
+        "objet-11",
+        "objet-13",
+        "objet-12"
+      ]
+    }
+  }
+}

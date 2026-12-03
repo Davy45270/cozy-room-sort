@@ -47,19 +47,22 @@ describe('projection de la pièce', () => {
         expect(overlapRatio(r(0, 0, 10, 10), r(0, 12, 10, 10))).toBe(0);
     });
 
-    it('en portrait étroit, prend la largeur (marge latérale ≤ 2 %) et se colle en haut de sa zone', () => {
-        for (const viewport of [{ width: 390, height: 390 }, { width: 360, height: 360 }, { width: 390, height: 377 }]) {
-            const view = roomView({ ...viewport, compact: true });
-            const top = view.y - view.size / 2;
-            expect(view.x).toBe(viewport.width / 2);
-            if (viewport.height >= viewport.width) expect(viewport.width - view.size).toBeLessThanOrEqual(viewport.width * .04);
-            expect(top).toBeGreaterThan(0);
-            expect(top).toBeLessThanOrEqual(viewport.width * .02);
-            expect(view.y + view.size / 2).toBeLessThanOrEqual(viewport.height);
+    it('en portrait étroit, l’hexagone DESSINÉ prend la largeur (marge ≤ 2 %) et se centre dans sa zone', () => {
+        for (const viewport of [{ width: 390, height: 456 }, { width: 360, height: 400 }, { width: 390, height: 390 }]) {
+            for (const artWidth of [379 / 420, 417 / 420, 1]) {
+                const view = roomView({ ...viewport, compact: true, artWidth });
+                const drawn = view.size * artWidth;
+                expect(view.x).toBe(viewport.width / 2);
+                expect(view.y).toBe(viewport.height / 2);
+                expect(drawn).toBeLessThanOrEqual(viewport.width);
+                expect(view.size).toBeLessThanOrEqual(viewport.height);
+                if (viewport.height >= viewport.width / artWidth) expect(viewport.width - drawn).toBeLessThanOrEqual(viewport.width * .04);
+            }
         }
-        // Une zone plus haute que large ne recentre pas la vue : le surplus reste sous la pièce.
-        const tall = roomView({ width: 390, height: 520, compact: true });
-        expect(tall.y - tall.size / 2).toBeLessThanOrEqual(390 * .02);
+        // Une zone haute : l'hexagone du salon (90 % de son cadre) prend la largeur ; le cadre, lui, déborde de ses marges.
+        const salon = roomView({ width: 390, height: 520, compact: true, artWidth: 379 / 420 });
+        expect(salon.size).toBeGreaterThan(390);
+        expect(salon.size * 379 / 420).toBeGreaterThanOrEqual(390 * .96);
         expect(roomView({ width: 390, height: 520 }).y).toBe(260);
     });
 

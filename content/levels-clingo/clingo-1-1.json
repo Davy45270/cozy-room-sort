@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.2",
+  "rulesVersion": "2",
+  "id": "clingo-1-1",
+  "name": "Premier rangement ✦ un",
+  "theme": "salon",
+  "difficulty": "easy",
+  "seed": 100001,
+  "rules": {
+    "bufferCapacity": 5,
+    "activeBoxCount": 1,
+    "allowUndo": true,
+    "allowHints": true,
+    "timeLimitSeconds": null
+  },
+  "categories": [
+    {
+      "id": "plantes",
+      "label": "Plantes et fleurs"
+    },
+    {
+      "id": "coussins",
+      "label": "Coussins et plaids"
+    },
+    {
+      "id": "cadres",
+      "label": "Cadres"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "carton-1",
+      "category": "plantes",
+      "capacity": 4
+    },
+    {
+      "id": "carton-2",
+      "category": "coussins",
+      "capacity": 3
+    },
+    {
+      "id": "carton-3",
+      "category": "plantes",
+      "capacity": 3
+    },
+    {
+      "id": "carton-4",
+      "category": "cadres",
+      "capacity": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "objet-1",
+      "category": "plantes",
+      "asset": "hortensias",
+      "blockedBy": [],
+      "position": {
+        "x": 0.515,
+        "y": 0.896
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-2",
+      "category": "cadres",
+      "asset": "cadre-feuille",
+      "blockedBy": [
+        "objet-1"
+      ],
+      "position": {
+        "x": 0.505,
+        "y": 0.858
+      },
+      "layer": 3,
+      "hidden": true
+    },
+    {
+      "id": "objet-8",
+      "category": "plantes",
+      "asset": "monstera-panier",
+      "blockedBy": [
+        "objet-1",
+        "objet-2"
+      ],
+      "position": {
+        "x": 0.495,
+        "y": 0.82
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-11",
+      "category": "plantes",
+      "asset": "monstera-panier",
+      "blockedBy": [
+        "objet-1",
+        "objet-2",
+        "objet-8"
+      ],
+      "position": {
+        "x": 0.485,
+        "y": 0.782
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-7",
+      "category": "coussins",
+      "asset": "coussin-patte",
+      "blockedBy": [],
+      "position": {
+        "x": 0.205,
+        "y": 0.393
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-10",
+      "category": "coussins",
+      "asset": "plaid-bleu",
+      "blockedBy": [
+        "objet-7"
+      ],
+      "position": {
+        "x": 0.235,
+        "y": 0.289
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-3",
+      "category": "plantes",
+      "asset": "tournesols",
+      "blockedBy": [],
+      "position": {
+        "x": 0.485,
+        "y": 0.244
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-4",
+      "category": "plantes",
+      "asset": "monstera-panier",
+      "blockedBy": [
+        "objet-3"
+      ],
+      "position": {
+        "x": 0.5,
+        "y": 0.186
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-12",
+      "category": "cadres",
+      "asset": "cadre-paysage",
+      "blockedBy": [
+        "objet-3",
+        "objet-4"
+      ],
+      "position": {
+        "x": 0.515,
+        "y": 0.132
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-5",
+      "category": "coussins",
+      "asset": "plaid-bleu",
+      "blockedBy": [],
+      "position": {
+        "x": 0.795,
+        "y": 0.353
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-6",
+      "category": "plantes",
+      "asset": "cactus",
+      "blockedBy": [
+        "objet-5"
+      ],
+      "position": {
+        "x": 0.781,
+        "y": 0.31
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-9",
+      "category": "plantes",
+      "asset": "bouquet-blanc",
+      "blockedBy": [
+        "objet-5",
+        "objet-6"
+      ],
+      "position": {
+        "x": 0.765,
+        "y": 0.254
+      },
+      "layer": 1
+    }
+  ],
+  "scoring": {
+    "threeStarsMaxBuffered": 1,
+    "twoStarsMaxBuffered": 3
+  },
+  "meta": {
+    "solution": [
+      "objet-3",
+      "objet-1",
+      "objet-2",
+      "objet-4",
+      "objet-8",
+      "objet-5",
+      "objet-7",
+      "objet-10",
+      "objet-6",
+      "objet-11",
+      "objet-9",
+      "objet-12"
+    ],
+    "engineVersion": "0.1.0",
+    "clingo": {
+      "version": "5.8.3",
+      "palier": 1,
+      "graine": 100001,
+      "optimum": 1,
+      "ensemblesOptimaux": 1,
+      "enumerationComplete": true,
+      "gares": [
+        "objet-2"
+      ],
+      "trace": [
+        "objet-3",
+        "objet-1",
+        "objet-2",
+        "objet-4",
+        "objet-8",
+        "objet-5",
+        "objet-7",
+        "objet-10",
+        "objet-6",
+        "objet-11",
+        "objet-9",
+        "objet-12"
+      ]
+    }
+  }
+}

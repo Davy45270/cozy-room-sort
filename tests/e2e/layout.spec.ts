@@ -282,7 +282,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 740 }
             expect(tray.y + tray.height).toBeLessThanOrEqual(viewport.height + .5);
             // Dans le panneau : aucun bloc séparé du précédent, ni du bas de l'écran, par plus de 40 px.
             let bottom = tray.y;
-            const blocks = await Promise.all(['.box-area', '.quotas', '.buffer-wrap h2', '.buffer', '.score']
+            const blocks = await Promise.all(['.tray-head', '.box-area', '.quotas', '.buffer-wrap h2', '.buffer', '.score']
                 .map(async selector => (await screen.locator(selector).first().boundingBox())!));
             for (const block of blocks.sort((a, b) => a.y - b.y)) {
                 expect(block.y - bottom).toBeLessThanOrEqual(40);
@@ -325,6 +325,11 @@ for (const viewport of [{ width: 360, height: 740 }, { width: 320, height: 568 }
                 for (const slot of slots) {
                     const box = (await slot.boundingBox())!;
                     expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + .5);
+                }
+                // Panneau trop court : les quotas sont repliés derrière « Détails » ; on l'ouvre pour les lire.
+                if (!(await screen.locator('.quotas').isVisible())) {
+                    await screen.locator('.quotas-toggle').click();
+                    await expect(screen.locator('.quotas')).toBeVisible();
                 }
                 // Au-delà de 4 catégories, deux colonnes de quotas, une seule en 320 px ; le texte reste à 14 px au moins
                 // (13 px en 320 px).
@@ -392,3 +397,29 @@ test.describe('fondu du bas de la vue', () => {
         await capture(page, `fondu-${id}`);
     });
 });
+
+// ce que David voit sur son téléphone fait foi. 412 × 488 est le viewport de son Android navigateur ouvert,
+// 390 × 664 celui de Safari avec ses barres : la pièce y prend au moins 80 % de la largeur, le tampon reste visible,
+// rien ne défile. En 1280 × 800, la salle de bain (la vue la plus large) prend au moins 85 % de la hauteur.
+for (const viewport of [{ width: 412, height: 488 }, { width: 390, height: 664 }, { width: 1280, height: 800 }]) {
+    test.describe(`pièce d'abord à ${viewport.width}×${viewport.height}`, () => {
+        test.use({ viewport, reducedMotion: 'reduce' });
+
+        for (const id of ['001-salon', `020-${thirdRoom.id}`]) {
+            test(`${id} : la pièce domine l’écran, le tampon et les commandes restent visibles sans défilement`, async ({ page }) => {
+                await openLevel(page, id);
+                const screen = levelScreen(page);
+                const view = (await page.evaluate(() => window.__cozy!.viewBounds()))!;
+                if (viewport.width > viewport.height) expect(view.height).toBeGreaterThanOrEqual(viewport.height * .85);
+                else expect(view.width).toBeGreaterThanOrEqual(viewport.width * .8);
+                expect(await page.evaluate(() => document.scrollingElement!.scrollHeight)).toBeLessThanOrEqual(viewport.height + .5);
+                for (const selector of ['.buffer', '.boxes', '[aria-label="Annuler le dernier coup"]', '[aria-label="Recommencer"]', '[aria-label="Accueil"]']) {
+                    const box = (await screen.locator(selector).first().boundingBox())!;
+                    expect(box.y + box.height, selector).toBeLessThanOrEqual(viewport.height + .5);
+                    expect(box.y, selector).toBeGreaterThanOrEqual(0);
+                }
+                await capture(page, `piece-d-abord-${id}-${viewport.width}x${viewport.height}`);
+            });
+        }
+    });
+}

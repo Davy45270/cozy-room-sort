@@ -1,5 +1,6 @@
 import { registerSW } from 'virtual:pwa-register';
 import { levelById, LEVELS } from './content.ts';
+import { decodeLevel, PARAM } from './niveau-url.ts';
 import { BLOCKED_LEVEL, demonstration } from './test-hooks.ts';
 import type { AppContext, Route, Screen } from './app-context.ts';
 import { homeScreen } from './screens/home.ts';
@@ -63,7 +64,9 @@ async function boot(): Promise<void> {
         return fromHash ? { screen: 'play', level: fromHash } : { screen: 'home' };
     };
     window.addEventListener('hashchange', () => { void show(routeFromHash()); });
-    let initial = routeFromHash();
+    // Niveau venu de l'éditeur (« Jouer ») : il prime sur le reste de l'adresse.
+    const edited = decodeLevel(new URLSearchParams(location.search).get(PARAM));
+    let initial: Route = edited ? { screen: 'play', level: edited } : routeFromHash();
     const demo = demonstration();
     const demoLevel = demo === 'bloquer' ? levelById(BLOCKED_LEVEL)
         : demo === 'gagner' && initial.screen === 'home' ? LEVELS[0] : undefined;

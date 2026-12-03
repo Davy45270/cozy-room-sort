@@ -18,6 +18,7 @@
     "lint": "oxlint --max-warnings=0",
     "test": "vitest run --pool=threads --maxWorkers=2",
     "level:validate": "node tools/validate-levels.ts",
+    "test:levels": "vitest run tests/unit/generator/niveaux-clingo.test.ts && node tools/validate-levels.ts content/levels-clingo",
     "level:solve": "node tools/solve-level.ts",
     "dev": "vite apps/web",
     "build": "tsc --noEmit && vite build apps/web",

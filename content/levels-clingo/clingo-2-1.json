@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.2",
+  "rulesVersion": "2",
+  "id": "clingo-2-1",
+  "name": "Le tri serré ✦ un",
+  "theme": "salon",
+  "difficulty": "medium",
+  "seed": 200022,
+  "rules": {
+    "bufferCapacity": 4,
+    "activeBoxCount": 1,
+    "allowUndo": true,
+    "allowHints": true,
+    "timeLimitSeconds": null
+  },
+  "categories": [
+    {
+      "id": "lumieres",
+      "label": "Lumières"
+    },
+    {
+      "id": "plantes",
+      "label": "Plantes et fleurs"
+    },
+    {
+      "id": "coussins",
+      "label": "Coussins et plaids"
+    },
+    {
+      "id": "livres",
+      "label": "Livres"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "carton-1",
+      "category": "livres",
+      "capacity": 3
+    },
+    {
+      "id": "carton-2",
+      "category": "lumieres",
+      "capacity": 3
+    },
+    {
+      "id": "carton-3",
+      "category": "coussins",
+      "capacity": 3
+    },
+    {
+      "id": "carton-4",
+      "category": "livres",
+      "capacity": 2
+    },
+    {
+      "id": "carton-5",
+      "category": "plantes",
+      "capacity": 2
+    },
+    {
+      "id": "carton-6",
+      "category": "lumieres",
+      "capacity": 3
+    }
+  ],
+  "objects": [
+    {
+      "id": "objet-11",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [],
+      "position": {
+        "x": 0.796,
+        "y": 0.94
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-13",
+      "category": "lumieres",
+      "asset": "lampe-chevet",
+      "blockedBy": [
+        "objet-11"
+      ],
+      "position": {
+        "x": 0.786,
+        "y": 0.902
+      },
+      "layer": 3,
+      "hidden": true
+    },
+    {
+      "id": "objet-14",
+      "category": "livres",
+      "asset": "livres-pile",
+      "blockedBy": [
+        "objet-11",
+        "objet-13"
+      ],
+      "position": {
+        "x": 0.775,
+        "y": 0.831
+      },
+      "layer": 2,
+      "hidden": true
+    },
+    {
+      "id": "objet-16",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [
+        "objet-11",
+        "objet-13",
+        "objet-14"
+      ],
+      "position": {
+        "x": 0.765,
+        "y": 0.827
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-5",
+      "category": "plantes",
+      "asset": "plante-panier",
+      "blockedBy": [],
+      "position": {
+        "x": 0.516,
+        "y": 0.896
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-6",
+      "category": "livres",
+      "asset": "livres-pile",
+      "blockedBy": [
+        "objet-5"
+      ],
+      "position": {
+        "x": 0.5,
+        "y": 0.806
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-9",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [
+        "objet-5",
+        "objet-6"
+      ],
+      "position": {
+        "x": 0.485,
+        "y": 0.768
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-1",
+      "category": "livres",
+      "asset": "livres-plante",
+      "blockedBy": [],
+      "position": {
+        "x": 0.205,
+        "y": 0.404
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-2",
+      "category": "plantes",
+      "asset": "bouquet-blanc",
+      "blockedBy": [
+        "objet-1"
+      ],
+      "position": {
+        "x": 0.215,
+        "y": 0.377
+      },
+      "layer": 3,
+      "hidden": true
+    },
+    {
+      "id": "objet-3",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [
+        "objet-1",
+        "objet-2"
+      ],
+      "position": {
+        "x": 0.226,
+        "y": 0.34
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-7",
+      "category": "coussins",
+      "asset": "coussin-patte",
+      "blockedBy": [
+        "objet-1",
+        "objet-2",
+        "objet-3"
+      ],
+      "position": {
+        "x": 0.235,
+        "y": 0.282
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-4",
+      "category": "livres",
+      "asset": "livres-pile",
+      "blockedBy": [],
+      "position": {
+        "x": 0.795,
+        "y": 0.333
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-8",
+      "category": "coussins",
+      "asset": "coussins-duo",
+      "blockedBy": [
+        "objet-4"
+      ],
+      "position": {
+        "x": 0.785,
+        "y": 0.318
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-12",
+      "category": "livres",
+      "asset": "livres-plante",
+      "blockedBy": [
+        "objet-4",
+        "objet-8"
+      ],
+      "position": {
+        "x": 0.775,
+        "y": 0.281
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-15",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [
+        "objet-4",
+        "objet-8",
+        "objet-12"
+      ],
+      "position": {
+        "x": 0.765,
+        "y": 0.254
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-10",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [],
+      "position": {
+        "x": 0.221,
+        "y": 0.813
+      },
+      "layer": 1
+    }
+  ],
+  "scoring": {
+    "threeStarsMaxBuffered": 2,
+    "twoStarsMaxBuffered": 4
+  },
+  "meta": {
+    "solution": [
+      "objet-1",
+      "objet-5",
+      "objet-4",
+      "objet-6",
+      "objet-2",
+      "objet-3",
+      "objet-11",
+      "objet-13",
+      "objet-8",
+      "objet-7",
+      "objet-9",
+      "objet-14",
+      "objet-12",
+      "objet-15",
+      "objet-10",
+      "objet-16"
+    ],
+    "engineVersion": "0.1.0",
+    "clingo": {
+      "version": "5.8.3",
+      "palier": 2,
+      "graine": 200022,
+      "optimum": 2,
+      "ensemblesOptimaux": 1,
+      "enumerationComplete": true,
+      "gares": [
+        "objet-2",
+        "objet-5"
+      ],
+      "trace": [
+        "objet-1",
+        "objet-5",
+        "objet-4",
+        "objet-6",
+        "objet-2",
+        "objet-3",
+        "objet-11",
+        "objet-13",
+        "objet-8",
+        "objet-7",
+        "objet-9",
+        "objet-14",
+        "objet-12",
+        "objet-15",
+        "objet-10",
+        "objet-16"
+      ]
+    }
+  }
+}

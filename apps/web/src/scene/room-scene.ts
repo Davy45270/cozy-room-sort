@@ -121,7 +121,8 @@ export class RoomScene extends Phaser.Scene {
         const canvas = this.game.canvas;
         const canvasRect = canvas.getBoundingClientRect();
         const rect = this.room.getBoundingClientRect();
-        const room: Viewport = { width: rect.width, height: rect.height, compact: matchMedia(COMPACT_QUERY).matches };
+        const room: Viewport = { width: rect.width, height: rect.height, compact: matchMedia(COMPACT_QUERY).matches,
+            artWidth: usefulBounds(themeOf(this.opts.controller.level).vue).w };
         const left = rect.left - canvasRect.left;
         const top = rect.top - canvasRect.top;
         const view = roomView(room);
@@ -300,8 +301,10 @@ export class RoomScene extends Phaser.Scene {
     viewBounds(): { x: number; y: number; width: number; height: number } | null {
         if (!this.background) return null;
         const canvas = this.game.canvas.getBoundingClientRect();
+        // L'hexagone dessiné (boîte utile du cadre), pas le cadre : en portrait le cadre déborde de ses marges transparentes.
         const b = this.background.getBounds();
-        return { x: canvas.left + b.x, y: canvas.top + b.y, width: b.width, height: b.height };
+        const u = usefulBounds(themeOf(this.opts.controller.level).vue);
+        return { x: canvas.left + b.x + u.x * b.width, y: canvas.top + b.y + u.y * b.height, width: u.w * b.width, height: u.h * b.height };
     }
 
     /**

@@ -33,7 +33,7 @@ it('le manifeste déclaré rend la PWA installable : nom, adresse de départ, af
     expect(manifest.name).toBeTruthy();
     expect(manifest.short_name).toBeTruthy();
     expect(manifest.start_url).toBeTruthy();
-    expect(manifest.display).toBe('standalone');
+    expect(manifest.display).toBe('fullscreen');
     const icons = manifest.icons ?? [];
     const purposes = (purpose: string | string[] | undefined): string[] =>
         Array.isArray(purpose) ? purpose : (purpose ?? 'any').split(' ');

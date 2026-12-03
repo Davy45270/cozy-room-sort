@@ -16,6 +16,12 @@ steps:
     commands:
       - node --version
       - npm ci
+  - name: réutilisation (avertissement)
+    image: *node
+    commands:
+      # BB-001 § 5 (usine) : brique nouvelle sans recherche documentée = avertissement, non bloquant.
+      # Rapport : reutilisation-rapport.json, recopié en fin de journal de l'étape.
+      - node .woodpecker/usine/reutilisation.mjs
   - name: sbom
     image: *node
     commands:
@@ -39,6 +45,11 @@ steps:
     image: *node
     commands:
       - npm run level:validate -- content/levels
+  # Étape « niveaux » du gabarit de l'usine : chaque niveau tiré par clingo est rejugé par le moteur du jeu.
+  - name: niveaux
+    image: *node
+    commands:
+      - npm run --if-present test:levels
   - name: level:benchmark
     image: *node
     commands:

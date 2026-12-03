@@ -1,0 +1,405 @@
+{
+  "schemaVersion": "1.2",
+  "rulesVersion": "2",
+  "id": "clingo-3-3",
+  "name": "Le casse-tête du salon ✦ trois",
+  "theme": "salon",
+  "difficulty": "medium",
+  "seed": 300049,
+  "rules": {
+    "bufferCapacity": 4,
+    "activeBoxCount": 1,
+    "allowUndo": true,
+    "allowHints": true,
+    "timeLimitSeconds": null
+  },
+  "categories": [
+    {
+      "id": "lumieres",
+      "label": "Lumières"
+    },
+    {
+      "id": "plantes",
+      "label": "Plantes et fleurs"
+    },
+    {
+      "id": "livres",
+      "label": "Livres"
+    },
+    {
+      "id": "cadres",
+      "label": "Cadres"
+    },
+    {
+      "id": "coussins",
+      "label": "Coussins et plaids"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "carton-1",
+      "category": "lumieres",
+      "capacity": 4
+    },
+    {
+      "id": "carton-2",
+      "category": "cadres",
+      "capacity": 3
+    },
+    {
+      "id": "carton-3",
+      "category": "lumieres",
+      "capacity": 4
+    },
+    {
+      "id": "carton-4",
+      "category": "coussins",
+      "capacity": 3
+    },
+    {
+      "id": "carton-5",
+      "category": "lumieres",
+      "capacity": 2
+    },
+    {
+      "id": "carton-6",
+      "category": "livres",
+      "capacity": 2
+    },
+    {
+      "id": "carton-7",
+      "category": "plantes",
+      "capacity": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "objet-1",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [],
+      "position": {
+        "x": 0.485,
+        "y": 0.896
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-2",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [
+        "objet-1"
+      ],
+      "position": {
+        "x": 0.496,
+        "y": 0.858
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-6",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [
+        "objet-1",
+        "objet-2"
+      ],
+      "position": {
+        "x": 0.506,
+        "y": 0.821
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-12",
+      "category": "plantes",
+      "asset": "monstera-panier",
+      "blockedBy": [
+        "objet-1",
+        "objet-2",
+        "objet-6"
+      ],
+      "position": {
+        "x": 0.515,
+        "y": 0.782
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-10",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [],
+      "position": {
+        "x": 0.795,
+        "y": 0.367
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-15",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [
+        "objet-10"
+      ],
+      "position": {
+        "x": 0.766,
+        "y": 0.254
+      },
+      "layer": 1,
+      "hidden": true
+    },
+    {
+      "id": "objet-4",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [],
+      "position": {
+        "x": 0.486,
+        "y": 0.244
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-5",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [
+        "objet-4"
+      ],
+      "position": {
+        "x": 0.501,
+        "y": 0.188
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-13",
+      "category": "cadres",
+      "asset": "cadre-feuille",
+      "blockedBy": [
+        "objet-4",
+        "objet-5"
+      ],
+      "position": {
+        "x": 0.515,
+        "y": 0.131
+      },
+      "layer": 1,
+      "hidden": true
+    },
+    {
+      "id": "objet-16",
+      "category": "livres",
+      "asset": "livres-pile",
+      "blockedBy": [],
+      "position": {
+        "x": 0.205,
+        "y": 0.383
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-18",
+      "category": "coussins",
+      "asset": "coussin-patte",
+      "blockedBy": [
+        "objet-16"
+      ],
+      "position": {
+        "x": 0.215,
+        "y": 0.358
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-19",
+      "category": "coussins",
+      "asset": "coussin-creme",
+      "blockedBy": [
+        "objet-16",
+        "objet-18"
+      ],
+      "position": {
+        "x": 0.225,
+        "y": 0.325
+      },
+      "layer": 2
+    },
+    {
+      "id": "objet-20",
+      "category": "coussins",
+      "asset": "coussin-patte",
+      "blockedBy": [
+        "objet-16",
+        "objet-18",
+        "objet-19"
+      ],
+      "position": {
+        "x": 0.235,
+        "y": 0.283
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-11",
+      "category": "livres",
+      "asset": "livres-plante",
+      "blockedBy": [],
+      "position": {
+        "x": 0.795,
+        "y": 0.93
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-14",
+      "category": "cadres",
+      "asset": "cadre-chat",
+      "blockedBy": [
+        "objet-11"
+      ],
+      "position": {
+        "x": 0.781,
+        "y": 0.883
+      },
+      "layer": 2,
+      "hidden": true
+    },
+    {
+      "id": "objet-17",
+      "category": "cadres",
+      "asset": "cadre-feuille",
+      "blockedBy": [
+        "objet-11",
+        "objet-14"
+      ],
+      "position": {
+        "x": 0.765,
+        "y": 0.827
+      },
+      "layer": 1
+    },
+    {
+      "id": "objet-3",
+      "category": "lumieres",
+      "asset": "lanterne-maison",
+      "blockedBy": [],
+      "position": {
+        "x": 0.205,
+        "y": 0.869
+      },
+      "layer": 4
+    },
+    {
+      "id": "objet-7",
+      "category": "plantes",
+      "asset": "cactus",
+      "blockedBy": [
+        "objet-3"
+      ],
+      "position": {
+        "x": 0.216,
+        "y": 0.831
+      },
+      "layer": 3
+    },
+    {
+      "id": "objet-8",
+      "category": "lumieres",
+      "asset": "cloche-lumineuse",
+      "blockedBy": [
+        "objet-3",
+        "objet-7"
+      ],
+      "position": {
+        "x": 0.226,
+        "y": 0.794
+      },
+      "layer": 2,
+      "hidden": true
+    },
+    {
+      "id": "objet-9",
+      "category": "lumieres",
+      "asset": "lampe-table",
+      "blockedBy": [
+        "objet-3",
+        "objet-7",
+        "objet-8"
+      ],
+      "position": {
+        "x": 0.236,
+        "y": 0.756
+      },
+      "layer": 1,
+      "hidden": true
+    }
+  ],
+  "scoring": {
+    "threeStarsMaxBuffered": 3,
+    "twoStarsMaxBuffered": 5
+  },
+  "meta": {
+    "solution": [
+      "objet-3",
+      "objet-1",
+      "objet-16",
+      "objet-4",
+      "objet-11",
+      "objet-7",
+      "objet-5",
+      "objet-14",
+      "objet-17",
+      "objet-13",
+      "objet-2",
+      "objet-6",
+      "objet-10",
+      "objet-8",
+      "objet-18",
+      "objet-19",
+      "objet-20",
+      "objet-9",
+      "objet-15",
+      "objet-12"
+    ],
+    "engineVersion": "0.1.0",
+    "clingo": {
+      "version": "5.8.3",
+      "palier": 3,
+      "graine": 300049,
+      "optimum": 3,
+      "ensemblesOptimaux": 1,
+      "enumerationComplete": true,
+      "gares": [
+        "objet-7",
+        "objet-11",
+        "objet-16"
+      ],
+      "trace": [
+        "objet-3",
+        "objet-1",
+        "objet-16",
+        "objet-4",
+        "objet-11",
+        "objet-7",
+        "objet-5",
+        "objet-14",
+        "objet-17",
+        "objet-13",
+        "objet-2",
+        "objet-6",
+        "objet-10",
+        "objet-8",
+        "objet-18",
+        "objet-19",
+        "objet-20",
+        "objet-9",
+        "objet-15",
+        "objet-12"
+      ]
+    }
+  }
+}

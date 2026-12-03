@@ -1,8 +1,12 @@
 // Projection des coordonnées du niveau dans la vue carrée de la pièce, en pixels CSS.
 import type { Level } from './level.ts';
 
-/** `compact` : portrait étroit, la vue prend toute la largeur et se colle en haut de sa zone. */
-export interface Viewport { width: number; height: number; compact?: boolean }
+/**
+ * `compact` : portrait étroit, la vue prend toute la largeur et se centre dans sa zone. `artWidth` : part de la largeur
+ * du cadre de la vue réellement dessinée (boîte utile de l'hexagone, 0,90 pour le salon) ; en portrait, le cadre grandit
+ * jusqu'à ce que l'hexagone dessiné, et non le cadre, touche les bords (« zone de jeu » plein écran).
+ */
+export interface Viewport { width: number; height: number; compact?: boolean; artWidth?: number }
 export interface Placed { x: number; y: number; size: number }
 /** Partie utile d'un cadre, en fractions de son côté. */
 export interface Bounds { x: number; y: number; w: number; h: number }
@@ -14,10 +18,14 @@ export const COMPACT_MARGIN = 0.015;
 export const REFERENCE_ROOM: Viewport = { width: 360, height: 360 };
 
 export function roomView(viewport: Viewport): Placed {
-    const side = Math.min(viewport.width, viewport.height);
-    const margin = viewport.compact ? COMPACT_MARGIN : VIEW_MARGIN;
-    const size = side * (1 - 2 * margin);
-    return { x: viewport.width / 2, y: viewport.compact ? side * margin + size / 2 : viewport.height / 2, size };
+    // `artWidth` : part de la largeur du cadre qu'occupe l'hexagone dessiné ; la largeur ne borne que le dessin.
+    const art = Math.min(1, Math.max(.5, viewport.artWidth ?? 1));
+    if (viewport.compact) {
+        const size = Math.min(viewport.height, viewport.width / art) * (1 - 2 * COMPACT_MARGIN);
+        return { x: viewport.width / 2, y: viewport.height / 2, size };
+    }
+    const size = Math.min(viewport.width / art, viewport.height) * (1 - 2 * VIEW_MARGIN);
+    return { x: viewport.width / 2, y: viewport.height / 2, size };
 }
 
 /** Les objets occupent les murs et le fond de la pièce ; le devant du sol reste au chat. */

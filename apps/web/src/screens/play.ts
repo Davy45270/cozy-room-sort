@@ -3,6 +3,7 @@ import { starsFor, type GameEvent, type GameState } from '@cozy-room-sort/engine
 import type { Level } from '@cozy-room-sort/schemas';
 import type { AppContext, Screen } from '../app-context.ts';
 import { levelNumber, nextLevel, themeOf } from '../content.ts';
+import { spriteOf } from '../atlas.ts';
 import { h, iconButton, stars } from '../dom.ts';
 import { startClock } from '../game/clock.ts';
 import { createController } from '../game/controller.ts';
@@ -98,19 +99,34 @@ export async function playScreen(ctx: AppContext, level: Level, notice?: string)
     redo.hidden = !rules.allowUndo;
 
     const theme = themeOf(level);
+    // en-tête sur UNE ligne de commandes ; le titre du niveau et la jauge passent en tête du panneau.
+    // Les quotas deviennent un tiroir sur les écrans de moins de 700 px de haut (bouton « Quotas »), en ligne au-delà.
     const header = h('header', { class: 'topbar' },
         iconButton('btn-accueil', 'Accueil', () => ctx.go({ screen: 'home' })),
-        h('div', { class: 'topbar-title' },
-            h('span', { class: 'topbar-room', text: `${theme.label} · ${levelNumber(level)}` }), h('h1', { text: level.name })),
-        iconButton('btn-reglages', 'Réglages', () => ctx.go({ screen: 'settings', back: { screen: 'play', level } })),
         h('div', { class: 'topbar-actions' }, iconButton('btn-recommencer', 'Recommencer', () => controller.restart()), undo, hint, redo),
-        progress);
+        iconButton('btn-reglages', 'Réglages', () => ctx.go({ screen: 'settings', back: { screen: 'play', level } })));
+    quotas.id = 'quotas-panneau';
+    const quotasToggle = h('button', { type: 'button', class: 'button quotas-toggle', 'aria-expanded': 'false', 'aria-controls': 'quotas-panneau',
+        text: 'Détails', title: 'Cartons, quotas et niveau' });
+    const setQuotas = (open: boolean): void => {
+        quotasToggle.setAttribute('aria-expanded', String(open));
+        element.dataset['quotas'] = open ? 'open' : 'closed';
+    };
+    quotasToggle.addEventListener('click', () => setQuotas(element.dataset['quotas'] !== 'open'));
+    quotas.addEventListener('click', () => { if (element.dataset['quotas'] === 'open') setQuotas(false); });
     const tray = h('aside', { class: 'tray', 'aria-label': 'Cartons et tampon' },
-        h('section', { class: 'box-area', 'aria-label': 'Cartons' }, h('h2', { text: 'Cartons' }), boxes), quotas,
+        h('div', { class: 'tray-head' },
+            h('div', { class: 'topbar-title' },
+                h('span', { class: 'topbar-room', text: `${theme.label} · ${levelNumber(level) || 'édité'}` }), h('h1', { text: level.name })),
+            progress),
+        h('section', { class: 'box-area', 'aria-label': 'Cartons' }, h('h2', { text: 'Cartons' }), boxes), quotasToggle, quotas,
         h('div', { class: 'buffer-wrap' }, h('h2', { text: 'Tampon' }), buffer), score);
     const keyboard = h('nav', { class: 'sr-only', 'aria-label': 'Objets à portée' }, h('h2', { text: 'Objets à portée' }), reachable);
+    // Rapport largeur du cadre / largeur de l'hexagone dessiné : la feuille de styles en tire la hauteur de la pièce à pleine largeur.
+    const vue = spriteOf(theme.vue);
+    const vueRatio = (vue.frame.w / vue.hitbox.w).toFixed(3);
     const element = h('main', { class: 'screen play', 'data-testid': 'ecran-jeu', 'data-level': level.id, 'data-slots': String(rules.bufferCapacity),
-        style: `--room-accent: var(--crs-room-${theme.id}, var(--crs-accent))` },
+        'data-quotas': 'closed', style: `--room-accent: var(--crs-room-${theme.id}, var(--crs-accent)); --vue-ratio: ${vueRatio}` },
         header, room, stage, tray, keyboard, live, overlay);
 
     const setModal = (open: boolean): void => {
@@ -177,6 +193,20 @@ export async function playScreen(ctx: AppContext, level: Level, notice?: string)
             endTimer = window.setTimeout(() => showEnd(state), PACK_MS + 20);
         } else showEnd(state);
     };
+    // Plein écran : proposé au premier toucher sur un écran tactile, une fois par session ; le navigateur exige un
+    // geste du joueur, d'où le bouton plutôt qu'une bascule automatique.
+    const offerFullscreen = (): void => {
+        let offered = false;
+        try { offered = sessionStorage.getItem('crs-plein-ecran') === '1'; } catch { /* stockage indisponible */ }
+        if (offered || !document.fullscreenEnabled || document.fullscreenElement || !matchMedia('(pointer: coarse)').matches) return;
+        try { sessionStorage.setItem('crs-plein-ecran', '1'); } catch { /* stockage indisponible */ }
+        const button = h('button', { type: 'button', class: 'button fullscreen-offer', text: 'Plein écran' });
+        const close = (): void => { button.remove(); window.clearTimeout(timer); };
+        const timer = window.setTimeout(close, 8000);
+        button.addEventListener('click', () => { close(); void document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => undefined); });
+        element.append(button);
+    };
+    element.addEventListener('pointerdown', offerFullscreen, { once: true });
     const unsubscribe = controller.subscribe(render);
     render(controller.state, []);
 
